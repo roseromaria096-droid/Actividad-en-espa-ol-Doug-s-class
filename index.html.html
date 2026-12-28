@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historias de Navidad y Año Nuevo</title>
+<meta name="claude:search" content="Actividad interactiva de español A2-B1 sobre Navidad y Año Nuevo: cinco historias con audio, preguntas, expresiones cotidianas y un ejercicio de escritura.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f8;--card:#fff;--ink:#14284b;--red:#b3243b;--on:#fff;--green:#17694a;--line:#c5d2e2;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1a30;--card:#182742;--ink:#edf2fa;--red:#ff8d9b;--on:#101a2e;--green:#72d6a8;--line:#35496d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1a30;--card:#182742;--ink:#edf2fa;--red:#ff8d9b;--on:#101a2e;--green:#72d6a8;--line:#35496d}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 16px}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.2}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px 12px}
+button{cursor:pointer}
+nav button[aria-pressed=true],.play{background:var(--red);border-color:var(--red);color:var(--on)}
+section{background:var(--card);border-radius:14px;padding:4px 18px 18px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+fieldset{border:0;border-top:1px solid var(--line);margin:14px 0 0;padding:10px 0}
+label{display:block;padding:3px 0}
+.ok{color:var(--green);font-weight:700}.no{color:var(--red);font-weight:700}
+textarea{width:100%;box-sizing:border-box;min-height:110px}
+input{width:8em;padding:2px 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Historias de Navidad y Año Nuevo</h1>
+<p>1. Escucha sin leer. 2. Responde. 3. Revisa con el texto.</p>
+<nav id="nav"></nav>
+<section>
+<h2 id="title"></h2>
+<div class="row">
+<button class="play" id="play">▶ Escuchar</button>
+<button id="stop">■ Parar</button>
+<select id="speed" aria-label="Velocidad"><option value="0.7">Lento</option><option value="0.9" selected>Normal</option></select>
+<button id="show">Ver texto</button>
+</div>
+<p id="msg" role="status"></p>
+<p id="text" hidden></p>
+<details><summary>Vocabulario</summary><p id="vocab"></p></details>
+<h2>Preguntas</h2>
+<div id="quiz"></div>
+<h2>Completa la frase</h2>
+<p><span id="before"></span> <input id="gap" aria-label="Missing word" autocomplete="off"> <span id="after"></span></p>
+<button id="check">Revisar respuestas</button>
+<p id="score" role="status"></p>
+</section>
+<section>
+<h2>Actividad adicional: expresiones cotidianas</h2>
+<p>Toca una expresión para oírla. Debajo dice cuándo usarla.</p>
+<div id="phr"></div>
+<h2>¿Qué dirías?</h2>
+<div id="sit"></div>
+</section>
+<section>
+<h2>Completa los espacios</h2>
+<p>Palabras: regalo, uvas, brindamos, árbol, fuegos, cena, villancicos, propósito</p>
+<div id="fill"></div>
+<button id="fc">Revisar</button> <span id="fs" role="status"></span>
+<h2>Ordena la oración</h2>
+<p>Toca las palabras en orden.</p>
+<div id="ord"></div>
+<h2>Une cada palabra con su significado</h2>
+<div id="match"></div>
+</section>
+<section>
+<h2>Tu turno: mi Año Nuevo</h2>
+<p>Escribe de 40 a 60 palabras. Usa <b>Voy a…</b>, <b>Quiero…</b> y <b>El año pasado…</b></p>
+<textarea id="write" aria-label="Your text"></textarea>
+<p id="count">0 palabras</p>
+</section>
+</main>
+<script>
+const S=[
+{t:"El regalo perdido",x:"Era Nochebuena. Lucía caminaba hacia su casa cuando encontró una pequeña caja roja en la calle. La caja tenía un nombre: señor Gómez. El señor Gómez era su vecino y vivía solo. Lucía tocó la puerta y le entregó la caja. Él sonrió. Dentro había una foto de su familia. Entonces Lucía lo invitó a cenar en su casa. Fue su mejor Navidad en muchos años.",v:"Nochebuena: la noche del 24 de diciembre · vecino: persona que vive cerca · entregar: dar · cenar: comer por la noche",q:[["¿Dónde encontró Lucía la caja?",["En la calle","Debajo de un árbol","En su casa"],0],["¿Qué había dentro de la caja?",["Un reloj","Una foto","Una carta"],1],["¿Qué hizo Lucía al final?",["Fue a una fiesta","Guardó la caja","Invitó a su vecino a cenar"],2]],g:["El señor Gómez vivía",".","solo"]},
+{t:"Los buñuelos de la abuela",x:"Cada diciembre, Tomás ayuda a su abuela a preparar buñuelos. Este año la abuela estaba cansada, así que Tomás decidió cocinar solo. Mezcló harina, queso y huevos. Pero cometió un error: les puso mucho azúcar y los dejó demasiado tiempo en el aceite. ¡Quedaron negros! La abuela se rio mucho. Después prepararon otros juntos. Tomás dice que el próximo año tendrá más paciencia.",v:"buñuelo: bola frita de masa con queso · cansada: sin energía · mezclar: unir ingredientes · paciencia: saber esperar",q:[["¿Por qué cocinó solo Tomás?",["La abuela estaba cansada","La abuela estaba de viaje","No quería ayuda"],0],["¿Cómo quedaron los primeros buñuelos?",["Crudos","Negros","Perfectos"],1],["¿Cómo reaccionó la abuela?",["Se enojó","Lloró","Se rio"],2]],g:["Tomás mezcló harina,","y huevos.","queso"]},
+{t:"Un propósito de Año Nuevo",x:"La noche de Año Viejo, Sofía y sus amigos fueron a la plaza para ver los fuegos artificiales. Antes de la medianoche, cada uno escribió un propósito en un papel. Sofía escribió: Voy a aprender a bailar salsa. A las doce, todos se abrazaron y gritaron: ¡Feliz Año Nuevo! Un año después, Sofía participó en un concurso de baile. Se sintió muy orgullosa.",v:"Año Viejo: el 31 de diciembre · propósito: algo que quieres lograr · abrazar: rodear con los brazos · orgullosa: feliz por un logro",q:[["¿Dónde vieron los fuegos artificiales?",["En la playa","En la plaza","En casa"],1],["¿Cuál fue el propósito de Sofía?",["Aprender a bailar salsa","Viajar más","Ahorrar dinero"],0],["¿Qué hizo un año después?",["Estudió cocina","Trabajó en una tienda","Participó en un concurso de baile"],2]],g:["Un año después, Sofía participó en un concurso de",".","baile"]},
+{t:"Luces en el barrio",x:"En el barrio de Andrés, todos decoran las calles en diciembre. Este año no había dinero para comprar luces nuevas. Andrés tuvo una idea: hacer faroles con botellas recicladas. Los niños pintaron las botellas y los adultos pusieron las velas. La noche del siete de diciembre, la calle brillaba. Los vecinos dijeron que era la decoración más bonita de todas.",v:"barrio: zona de una ciudad · farol: lámpara decorativa · reciclada: usada otra vez · vela: se enciende para dar luz",q:[["¿Cuál era el problema?",["No había dinero para luces","Estaba lloviendo","No había niños"],0],["¿Con qué hicieron los faroles?",["Con papel","Con botellas","Con madera"],1],["¿Quiénes pintaron las botellas?",["Los adultos","Andrés solo","Los niños"],2]],g:["La noche del siete de diciembre, la calle",".","brillaba"]},
+{t:"Las doce uvas",x:"Carlos pasó el fin de año en España por primera vez. Su amiga Elena le explicó una tradición: comer doce uvas a medianoche. Hay que comer una uva con cada campanada del reloj. Carlos pensó que era muy fácil. Pero en la sexta campanada ya tenía la boca llena. Todos se rieron, y él también. El próximo año quiere practicar antes.",v:"uva: fruta pequeña y redonda · campanada: sonido de una campana · llena: sin espacio · tradición: costumbre",q:[["¿Dónde pasó Carlos el fin de año?",["En España","En México","En Perú"],0],["¿Cuántas uvas hay que comer?",["Seis","Doce","Veinte"],1],["¿Qué le pasó a Carlos?",["Se durmió","Perdió las uvas","Se le llenó la boca"],2]],g:["Hay que comer una uva con cada",
+"del reloj.","campanada"]}];
+const EN=[
+["It was Christmas Eve.","Lucía was walking home when she found a small red box in the street.","The box had a name on it: Mr. Gómez.","Mr. Gómez was her neighbour and lived alone.","Lucía knocked on the door and gave him the box.","He smiled.","Inside there was a photo of his family.","Then Lucía invited him to dinner at her house.","It was his best Christmas in many years."],
+["Every December, Tomás helps his grandmother make buñuelos.","This year Grandma was tired, so Tomás decided to cook alone.","He mixed flour, cheese and eggs.","But he made a mistake: he added a lot of sugar and left them in the oil too long.","They turned black!","Grandma laughed a lot.","Then they made new ones together.","Tomás says that next year he will be more patient."],
+["On New Year’s Eve, Sofía and her friends went to the square to see the fireworks.","Before midnight, each one wrote a resolution on a piece of paper.","Sofía wrote: I am going to learn to dance salsa.","At twelve, everyone hugged and shouted: Happy New Year!","A year later, Sofía took part in a dance contest.","She felt very proud."],
+["In Andrés’s neighbourhood, everyone decorates the streets in December.","This year there was no money to buy new lights.","Andrés had an idea: to make lanterns with recycled bottles.","The children painted the bottles and the adults put in the candles.","On the night of December seventh, the street was shining.","The neighbours said it was the most beautiful decoration of all."],
+["Carlos spent New Year’s Eve in Spain for the first time.","His friend Elena explained a tradition: eating twelve grapes at midnight.","You have to eat one grape with each chime of the clock.","Carlos thought it was very easy.","But by the sixth chime his mouth was already full.","Everyone laughed, and so did he.","Next year he wants to practise first."]];
+const QEN=[["Where did Lucía find the box?","What was inside the box?","What did Lucía do at the end?"],["Why did Tomás cook alone?","How did the first buñuelos turn out?","How did Grandma react?"],["Where did they see the fireworks?","What was Sofía’s resolution?","What did she do a year later?"],["What was the problem?","What did they use to make the lanterns?","Who painted the bottles?"],["Where did Carlos spend New Year’s Eve?","How many grapes do you have to eat?","What happened to Carlos?"]];
+const EEN=["Merry Christmas!","Happy holidays!","Happy New Year!","Same to you!","I hope the new year goes very well for you.","What are you doing for the holidays?","We’re having the family over.","Thanks for inviting me.","You shouldn’t have!","I hope you like it.","Help yourself, please.","Cheers!"];
+const $=id=>document.getElementById(id),tts=window.speechSynthesis;
+let n=0;
+function esVoice(){const a=tts.getVoices();return a.find(v=>/es[-_](CO|US|MX|419)/i.test(v.lang))||a.find(v=>v.lang.startsWith("es"))}
+function stop(){if(tts)tts.cancel()}
+function load(i){
+stop();n=i;const s=S[i];
+[...$("nav").children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));
+$("title").textContent=s.t;$("text").innerHTML=s.x.match(/[^.!?]+[.!?]+/g).map((f,j)=>`${f.trim()} <i lang="en">(${EN[i][j]})</i>`).join("<br>");$("text").hidden=true;$("show").textContent="Ver texto";
+$("vocab").textContent=s.v;
+$("quiz").innerHTML=s.q.map((q,a)=>`<fieldset><legend>${q[0]} <i lang="en">(${QEN[i][a]})</i></legend>${q[1].map((o,b)=>`<label><input type="radio" style="width:auto" name="q${a}" value="${b}"> ${o}</label>`).join("")}<div id="r${a}"></div></fieldset>`).join("");
+$("before").textContent=s.g[0];$("after").textContent=s.g[1];$("gap").value="";$("score").textContent="";$("msg").textContent="";
+}
+S.forEach((s,i)=>{const b=document.createElement("button");b.textContent="Historia "+(i+1);b.onclick=()=>load(i);$("nav").append(b)});
+$("play").onclick=()=>{
+if(!tts){$("msg").textContent="Este navegador no puede leer en voz alta. Prueba con Chrome o Safari.";return}
+stop();
+const voice=esVoice();
+S[n].x.match(/[^.!?]+[.!?]+/g).forEach(p=>{const u=new SpeechSynthesisUtterance(p);u.lang=voice?voice.lang:"es-US";if(voice)u.voice=voice;u.rate=+$("speed").value;tts.speak(u)});
+};
+$("stop").onclick=stop;
+$("show").onclick=()=>{const h=$("text").hidden=!$("text").hidden;$("show").textContent=h?"Ver texto":"Ocultar texto"};
+$("check").onclick=()=>{
+const s=S[n];let p=0;
+s.q.forEach((q,a)=>{const c=document.querySelector(`input[name=q${a}]:checked`),ok=c&&+c.value===q[2],r=$("r"+a);if(ok)p++;r.className=ok?"ok":"no";r.textContent=ok?"✓ ¡Correcto!":"✗ Escucha otra vez."});
+const ok=$("gap").value.trim().toLowerCase()===s.g[2].toLowerCase();if(ok)p++;
+$("score").className=ok?"ok":"no";$("score").textContent=`Puntaje: ${p}/4. Palabra que falta: ${ok?"correcta":"inténtalo otra vez"}.`;
+};
+$("write").oninput=e=>$("count").textContent=(e.target.value.trim().match(/\S+/g)||[]).length+" palabras";
+const E=[
+["¡Feliz Navidad!","Saludo del 24 y 25 de diciembre."],
+["¡Felices fiestas!","Sirve para toda la temporada."],
+["¡Feliz Año Nuevo!","A medianoche y los primeros días de enero."],
+["¡Igualmente!","Para responder a un buen deseo."],
+["Que te vaya muy bien en el año nuevo.","Al despedirte."],
+["¿Qué vas a hacer en las fiestas?","Para iniciar una conversación."],
+["Vamos a recibir a la familia en casa.","Al contar tus planes."],
+["Gracias por invitarme.","Al llegar o al irte de una casa."],
+["¡No te hubieras molestado!","Al recibir un regalo."],
+["Espero que te guste.","Al dar un regalo."],
+["Sírvete, por favor.","Al ofrecer comida."],
+["¡Salud!","Al brindar."]];
+function say(t){if(!tts){alertMsg();return}stop();const u=new SpeechSynthesisUtterance(t);const v=esVoice();u.lang=v?v.lang:"es-US";if(v)u.voice=v;u.rate=+$("speed").value;tts.speak(u)}
+function alertMsg(){$("msg").textContent="Este navegador no puede leer en voz alta."}
+E.forEach((e,k)=>{const d=document.createElement("p"),b=document.createElement("button");b.textContent="▶ "+e[0];b.lang="es";b.onclick=()=>say(e[0]);d.append(b,document.createElement("br"),e[1]+" ("+EEN[k]+")");$("phr").append(d)});
+[["Tu amigo te da un regalo.",["¡No te hubieras molestado!","Sírvete, por favor.","¡Salud!"],0],
+["Alguien te dice «¡Feliz Navidad!»",["Espero que te guste.","¡Igualmente!","Gracias por invitarme."],1],
+["Un invitado mira la comida.",["¡Feliz Año Nuevo!","¡No te hubieras molestado!","Sírvete, por favor."],2],
+["Te vas de una cena en casa de un amigo.",["Gracias por invitarme.","Sírvete, por favor.","Espero que te guste."],0]].forEach(q=>{
+const f=document.createElement("fieldset"),r=document.createElement("div");f.innerHTML="<legend>"+q[0]+"</legend>";r.setAttribute("role","status");
+q[1].forEach((o,i)=>{const b=document.createElement("button");b.textContent=o;b.style.margin="3px";b.onclick=()=>{r.className=i===q[2]?"ok":"no";r.textContent=i===q[2]?"✓ ¡Correcto!":"✗ Intenta otra vez."};f.append(b)});
+f.append(r);$("sit").append(f)});
+const F=[["Ponemos las luces en el","árbol","We put the lights on the tree."],["Le compré un","regalo","I bought a present for my mom.","para mi mamá."],["La","cena","Christmas dinner is delicious.","de Navidad está deliciosa."],["Cantamos","villancicos","We sing carols with the family.","en familia."],["A medianoche","brindamos","At midnight we make a toast.","por el nuevo año."],["Vimos los","fuegos","We watched the fireworks.","artificiales."],["Comí doce","uvas","I ate twelve grapes."],["Mi","propósito","My resolution is to do exercise.","es hacer ejercicio."]];
+F.forEach(f=>{const d=document.createElement("p");d.innerHTML=`${f[0]} <input aria-label="Palabra que falta"> ${f[3]||"."} <i lang="en">(${f[2]})</i> <b></b>`;$("fill").append(d)});
+$("fc").onclick=()=>{let n=0;[...$("fill").children].forEach((d,i)=>{const ok=d.querySelector("input").value.trim().toLowerCase()===F[i][1];if(ok)n++;const b=d.querySelector("b");b.className=ok?"ok":"no";b.textContent=ok?"✓":"✗"});$("fs").textContent=n+" de "+F.length};
+[["Vamos a celebrar con la familia","We are going to celebrate with the family."],["Quiero viajar el próximo año","I want to travel next year."],["El año pasado aprendí a cocinar","Last year I learned to cook."],["Te deseo una feliz Navidad","I wish you a merry Christmas."]].forEach(([s,en])=>{
+const d=document.createElement("fieldset"),out=document.createElement("p"),bank=document.createElement("div");bank.className="row";let a=[];
+const reset=()=>{a=[];out.textContent="…";out.className="";[...bank.children].forEach(b=>b.disabled=false)};
+s.split(" ").sort((x,y)=>x.localeCompare(y)).forEach(w=>{const b=document.createElement("button");b.textContent=w;b.onclick=()=>{a.push(w);b.disabled=true;out.textContent=a.join(" ");if(a.length===s.split(" ").length){const ok=a.join(" ")===s;out.className=ok?"ok":"no";out.textContent+=ok?" ✓":" ✗"}};bank.append(b)});
+const r=document.createElement("button");r.textContent="Borrar";r.onclick=reset;
+const t=document.createElement("i");t.lang="en";t.textContent="("+en+")";d.append(t,bank,out,r);reset();$("ord").append(d)});
+const M=[["brindar","levantar las copas para celebrar"],["villancico","canción de Navidad"],["pesebre","escena del nacimiento de Jesús"],["aguinaldo","regalo o dinero de Navidad"],["medianoche","las doce de la noche"]];
+M.forEach((m,i)=>{const d=document.createElement("p"),s=document.createElement("select"),r=document.createElement("b");s.style.maxWidth="100%";s.setAttribute("aria-label",m[0]);s.add(new Option("Elige…",""));[2,4,0,3,1].forEach(j=>s.add(new Option(M[j][1],j)));s.onchange=()=>{const ok=s.value===String(i);r.className=ok?"ok":"no";r.textContent=s.value?(ok?" ✓":" ✗"):""};d.append(m[0]+": ",s,r);$("match").append(d)});
+load(0);
+</script>
+</body>
+</html>
